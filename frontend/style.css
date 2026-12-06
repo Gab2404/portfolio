@@ -211,7 +211,7 @@ main:focus { outline: none; }
 /* ── Curseur : un point (souris uniquement) ── */
 .cursor { display: none; }
 html.has-cursor, html.has-cursor * { cursor: none !important; }
-html.has-cursor .cursor { display: block; position: fixed; left: 0; top: 0; z-index: 1000; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 999px; background: var(--ink); pointer-events: none; opacity: 0; transition: width .28s var(--ease), height .28s var(--ease), margin .28s var(--ease), background-color .28s, opacity .25s; }
+html.has-cursor .cursor { display: block; position: fixed; left: 0; top: 0; z-index: 1000; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 999px; background: var(--ink); pointer-events: none; opacity: 0; will-change: transform; contain: strict; transition: width .28s var(--ease), height .28s var(--ease), margin .28s var(--ease), background-color .28s, opacity .25s; }
 html.has-cursor .cursor.on { opacity: 1; }
 html.has-cursor .cursor.hot { width: 36px; height: 36px; margin: -18px 0 0 -18px; background: rgba(196, 181, 255, .28); }
 html.has-cursor .cursor.text { width: 2px; height: 22px; margin: -11px 0 0 -1px; background: var(--accent-ink); }

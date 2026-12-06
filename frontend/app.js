@@ -245,17 +245,11 @@ function initCursor() {
   if (!matchMedia('(pointer: fine)').matches) return;
   const dot = $('.cursor');
   document.documentElement.classList.add('has-cursor');
-  let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
-  const loop = () => {
-    const f = reduceMotion.matches ? 1 : 0.75;
-    x += (tx - x) * f;
-    y += (ty - y) * f;
-    dot.style.transform = `translate(${x}px, ${y}px)`;
-    raf = Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1 ? requestAnimationFrame(loop) : 0;
-  };
+  let x = 0, y = 0, raf = 0;
+  const loop = () => { dot.style.transform = `translate3d(${x}px, ${y}px, 0)`; raf = 0; };
   addEventListener('mousemove', (e) => {
-    tx = e.clientX; ty = e.clientY;
-    if (!dot.classList.contains('on')) { x = tx; y = ty; dot.classList.add('on'); }
+    x = e.clientX; y = e.clientY;
+    dot.classList.add('on');
     const t = e.target instanceof Element ? e.target : null;
     const hot = t && t.closest('a, button, label, summary, [role="button"]');
     const text = !hot && t && t.closest('input, textarea, p, li, h1, h2, h3, td, th, pre, figcaption');
