@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contrôleur de domaine en version Core, DNS, DHCP, partage de fichiers et GPO, avec des droits donnés par service et jamais par personne." />
+  <meta name="theme-color" content="#0d0b12" />
+  <title>Windows Server — Gabriel Queau</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/style.css?v=7" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e9d5ff'/><text x='16' y='22.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%230d0b12'>G</text></svg>" />
+</head>
+
+<body data-page="project">
+  <a class="skip" href="#page-content">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="/" class="logo" data-link>Gabriel Queau</a>
+      <nav class="navlinks" aria-label="Sections">
+        <a href="/#apropos" class="nl" data-link data-section="apropos">À propos</a>
+        <a href="/#competences" class="nl" data-link data-section="competences">Compétences</a>
+        <a href="/#projets" class="nl" data-link data-section="projets">Projets</a>
+        <a href="/#contact" class="nl" data-link data-section="contact">Contact</a>
+        <span class="ind" aria-hidden="true"></span>
+      </nav>
+      <a href="/cv.pdf" class="btn btn-outline cv-btn" download="CV_Gabriel_Queau.pdf">Télécharger mon CV</a>
+      <button type="button" class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h14M3 14h14" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-top">
+      <span class="logo">Gabriel Queau</span>
+      <button type="button" class="drawer-close" aria-label="Fermer le menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" /></svg>
+      </button>
+    </div>
+    <nav class="drawer-links" aria-label="Menu mobile">
+      <a href="/#apropos" data-link>À propos</a>
+      <a href="/#competences" data-link>Compétences</a>
+      <a href="/#projets" data-link>Projets</a>
+      <a href="/#contact" data-link>Contact</a>
+    </nav>
+    <div class="drawer-bottom">
+      <p><a href="https://github.com/Gab2404" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/gabriel-queau" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <a href="/cv.pdf" class="btn btn-light" download="CV_Gabriel_Queau.pdf">Télécharger mon CV</a>
+    </div>
+  </div>
+
+  <main id="page-content" tabindex="-1">
+<div class="progress" aria-hidden="true"><span></span></div>
+<section class="wrap proj-hero">
+<p class="eyebrow">TP Ynov · 2e année · 2025-2026 · 2 min de lecture</p>
+<h1 class="proj-title">Un domaine Windows Server 2025 monté de zéro</h1>
+<p class="lead">Contrôleur de domaine en version Core, DNS, DHCP, partage de fichiers et GPO, avec des droits donnés par service et jamais par personne.</p>
+<div class="actions"><a class="btn btn-light" href="https://github.com/Gab2404/WindowsserveurTP" target="_blank" rel="noopener noreferrer">Voir le code ↗</a></div>
+</section>
+<div class="wrap proj-layout">
+<aside class="toc" aria-label="Sur cette page">
+<p class="toc-title">Sur cette page</p>
+<a href="#labo" class="toc-link">Le labo</a><a href="#droits" class="toc-link">Droits et GPO</a><a href="#problemes" class="toc-link">Problèmes résolus</a><a href="#appris" class="toc-link">Ce que j’ai appris</a>
+</aside>
+<article class="prose">
+<h2 id="labo">Le labo</h2>
+<p>Deux machines virtuelles sous Hyper-V, reliées par un commutateur virtuel interne, forment le domaine <code>labo.lan</code>. Le contrôleur de domaine tourne en version Core, sans interface graphique : tout se fait en PowerShell.</p>
+<div class="table-wrap"><table><thead><tr><th>Serveur</th><th>IP</th><th>Rôle</th><th>Édition</th></tr></thead><tbody><tr><td>SRV-CORE</td><td><span class="nw">192.168.100.1</span></td><td>Contrôleur de domaine, AD DS et DNS</td><td>Core</td></tr><tr><td>SRV-ADMIN</td><td><span class="nw">192.168.100.2</span></td><td>DHCP, serveur de fichiers, administration</td><td>Graphique</td></tr></tbody></table></div>
+<h2 id="droits">Des droits pensés par service</h2>
+<p>Les utilisateurs sont rangés par service dans des unités d'organisation (Commerciaux, Secrétariat, Direction). Les droits ne sont jamais donnés directement à une personne : ils passent par des groupes globaux, eux-mêmes membres de groupes de domaine local qui portent les permissions NTFS. Chacun n'accède qu'à ce dont il a besoin.</p>
+<ul>
+<li>Partage SMB <code>DATA</code> sur un disque dédié, avec un dossier et des droits NTFS par service.</li>
+<li>GPO qui bloque le panneau de configuration pour le secrétariat.</li>
+<li>Lecteur réseau S: monté automatiquement pour les commerciaux et la direction.</li>
+<li>DHCP sur la plage 192.168.100.50 à 150, autorisé dans l'Active Directory.</li>
+</ul>
+<div class="code"><div class="code-head"><span>vérifications — PowerShell</span><button type="button" class="copy">Copier</button></div>
+<pre tabindex="0"><code><span class="c"># comptes et groupes du domaine</span>
+<span class="k">Get-ADUser</span> -Filter * | Select-Object Name, DistinguishedName
+<span class="k">Get-ADGroup</span> -Filter * | Select-Object Name, GroupScope
+
+<span class="c"># droits NTFS d’un dossier partagé</span>
+(<span class="k">Get-Acl</span> E:\Commerciaux).Access | Select-Object IdentityReference, FileSystemRights
+
+<span class="c"># GPO créées</span>
+<span class="k">Get-GPO</span> -All | Select-Object DisplayName, GpoStatus</code></pre>
+</div>
+<h2 id="problemes">Les problèmes que j'ai dû résoudre</h2>
+<ul>
+<li>Le copier-coller dans la console Hyper-V envoyait des caractères parasites dans SConfig : j'ai configuré l'IP directement avec <code>New-NetIPAddress</code>.</li>
+<li>Sur un système en français, « Authenticated Users » et « CREATOR OWNER » n'étaient pas reconnus : je suis passé par leurs SID, <code>S-1-5-11</code> et <code>S-1-3-0</code>.</li>
+<li>L'autorisation du DHCP dans l'AD échouait depuis SRV-ADMIN faute de droits : je l'ai lancée depuis le contrôleur de domaine.</li>
+<li>Les GPO renvoyaient une erreur de contexte AD en PowerShell : je les ai créées sur SRV-CORE puis configurées dans la console GPMC.</li>
+</ul>
+<h2 id="appris">Ce que j'ai appris</h2>
+<p>Ce TP m'a appris à organiser un Active Directory proprement : des unités d'organisation qui suivent la structure de l'entreprise, des droits qui passent toujours par des groupes, et des GPO pour appliquer une règle à tout un service d'un coup. Les blocages m'ont aussi appris à ne pas dépendre de l'interface graphique et à aller chercher la solution en PowerShell.</p>
+</article>
+</div>
+<nav class="wrap proj-nav" aria-label="Projets">
+<a href="projet-linux.html" data-link>← Infra Linux à trois serveurs</a>
+<a href="projet-portfolio.html" data-link>Projet suivant : Ce portfolio →</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Gabriel Queau, 2026</span>
+      <span>Site auto-hébergé sur mon serveur, <a href="https://github.com/Gab2404/portfolio" target="_blank" rel="noopener noreferrer">code sur GitHub</a></span>
+    </div>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="/app.js?v=11"></script>
+</body>
+
+</html>

@@ -27,15 +27,18 @@ public sealed class GitHubService : IGitHubService
         var url = $"https://api.github.com/repos/{repo.Owner}/{repo.Repo}/readme";
         _logger.LogInformation("Fetching README from {Url}", url);
 
-        using var request = new HttpRequestMessage(HttpMethod.Get, url);
-        request.Headers.Add("User-Agent",  "PortfolioApi/1.0");
-        request.Headers.Add("Accept",      "application/vnd.github.v3+json");
-
         var token = _config["GitHubToken"];
-        if (!string.IsNullOrWhiteSpace(token))
-            request.Headers.Add("Authorization", $"Bearer {token}");
+        var response = await SendAsync(url, token, ct);
 
-        using var response = await _http.SendAsync(request, ct);
+        // An expired or revoked token must not take down the site: public repos still work anonymously.
+        if (response.StatusCode == HttpStatusCode.Unauthorized && !string.IsNullOrWhiteSpace(token))
+        {
+            _logger.LogWarning("GitHub rejected the configured token (401). Retrying anonymously; renew GitHubToken.");
+            response.Dispose();
+            response = await SendAsync(url, null, ct);
+        }
+
+        using var _ = response;
 
         if (response.StatusCode == HttpStatusCode.NotFound)
             throw new HttpRequestException("README not found.", null, HttpStatusCode.NotFound);
@@ -56,5 +59,15 @@ public sealed class GitHubService : IGitHubService
 
         _logger.LogInformation("README decoded successfully ({Length} chars).", decoded.Length);
         return decoded;
+    }
+
+    private async Task<HttpResponseMessage> SendAsync(string url, string? token, CancellationToken ct)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+        request.Headers.Add("User-Agent", "PortfolioApi/1.0");
+        request.Headers.Add("Accept",     "application/vnd.github.v3+json");
+        if (!string.IsNullOrWhiteSpace(token))
+            request.Headers.Add("Authorization", $"Bearer {token}");
+        return await _http.SendAsync(request, ct);
     }
 }

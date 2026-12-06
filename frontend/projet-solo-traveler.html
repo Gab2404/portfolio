@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Une application web et mobile pour préparer et partager ses voyages en solo, développée en équipe pendant les Ydays." />
+  <meta name="theme-color" content="#0d0b12" />
+  <title>Solo Traveler — Gabriel Queau</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/style.css?v=7" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e9d5ff'/><text x='16' y='22.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%230d0b12'>G</text></svg>" />
+</head>
+
+<body data-page="project">
+  <a class="skip" href="#page-content">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="/" class="logo" data-link>Gabriel Queau</a>
+      <nav class="navlinks" aria-label="Sections">
+        <a href="/#apropos" class="nl" data-link data-section="apropos">À propos</a>
+        <a href="/#competences" class="nl" data-link data-section="competences">Compétences</a>
+        <a href="/#projets" class="nl" data-link data-section="projets">Projets</a>
+        <a href="/#contact" class="nl" data-link data-section="contact">Contact</a>
+        <span class="ind" aria-hidden="true"></span>
+      </nav>
+      <a href="/cv.pdf" class="btn btn-outline cv-btn" download="CV_Gabriel_Queau.pdf">Télécharger mon CV</a>
+      <button type="button" class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h14M3 14h14" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-top">
+      <span class="logo">Gabriel Queau</span>
+      <button type="button" class="drawer-close" aria-label="Fermer le menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" /></svg>
+      </button>
+    </div>
+    <nav class="drawer-links" aria-label="Menu mobile">
+      <a href="/#apropos" data-link>À propos</a>
+      <a href="/#competences" data-link>Compétences</a>
+      <a href="/#projets" data-link>Projets</a>
+      <a href="/#contact" data-link>Contact</a>
+    </nav>
+    <div class="drawer-bottom">
+      <p><a href="https://github.com/Gab2404" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/gabriel-queau" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <a href="/cv.pdf" class="btn btn-light" download="CV_Gabriel_Queau.pdf">Télécharger mon CV</a>
+    </div>
+  </div>
+
+  <main id="page-content" tabindex="-1">
+<div class="progress" aria-hidden="true"><span></span></div>
+<section class="wrap proj-hero">
+<p class="eyebrow">Projet d'équipe Ydays · Ynov · 2 min de lecture</p>
+<h1 class="proj-title">Solo Traveler, une appli pour voyager seul</h1>
+<p class="lead">Une application web et mobile pour préparer et partager ses voyages en solo, développée en équipe pendant les Ydays.</p>
+<div class="actions"><a class="btn btn-light" href="https://github.com/Gab2404/ydays-solo-travelers" target="_blank" rel="noopener noreferrer">Voir le code ↗</a></div>
+</section>
+<div class="wrap proj-layout">
+<aside class="toc" aria-label="Sur cette page">
+<p class="toc-title">Sur cette page</p>
+<a href="#projet" class="toc-link">Le projet</a><a href="#architecture" class="toc-link">Architecture</a><a href="#securite" class="toc-link">Sécurité</a><a href="#appris" class="toc-link">Ce que j’ai appris</a>
+</aside>
+<article class="prose">
+<h2 id="projet">Le projet</h2>
+<p>Solo Traveler est une application pour les personnes qui voyagent seules : on y retrouve des lieux sur une carte, on partage ses photos et on garde une trace de son parcours. Nous l'avons construite en équipe pendant les Ydays d'Ynov, en version web et en version mobile.</p>
+<p>Au départ, j'étais chargé de développer tout le site. En cours de route, un imprévu dans l'équipe de développement nous a obligés à reprendre toute la partie informatique : le développement, mais aussi l'infrastructure et les données.</p>
+<h2 id="architecture">Une API, deux interfaces</h2>
+<p>Une seule API Node.js sert à la fois le site React et l'application mobile Expo. Les données et les comptes sont stockés dans MongoDB.</p>
+<figure class="boxes"><div><div>Site web</div><div>React, Vite, Tailwind</div></div><div><div>API</div><div>Express, Mongoose</div></div><div><div>Application mobile</div><div>Expo, React Native</div></div><div><div>MongoDB</div><div>données et comptes</div></div></figure>
+<ul>
+<li>Cartes avec Leaflet sur le web et react-native-maps sur mobile, itinéraires entre les étapes.</li>
+<li>Photos prises depuis l'appareil avec expo-camera et envoyées à l'API avec multer.</li>
+<li>Export des souvenirs de voyage en archive téléchargeable.</li>
+</ul>
+<h2 id="securite">La sécurité côté application</h2>
+<ul>
+<li>Le plus gros chantier : sécuriser la carte et l'envoi des informations vers le serveur, pour que les lieux et les données partagées par les voyageurs passent par l'API et ne soient pas modifiables par n'importe qui.</li>
+<li>La gestion des mots de passe des utilisateurs : hachés avec bcrypt, jamais stockés en clair.</li>
+<li>Secrets dans un fichier <code>.env</code> hors du dépôt, avec un <code>.env.example</code> pour l'équipe.</li>
+<li>Dépendances auditées avec <code>npm audit</code>.</li>
+</ul>
+<div class="code"><div class="code-head"><span>backend — installation</span><button type="button" class="copy">Copier</button></div>
+<pre tabindex="0"><code><span class="k">cd</span> backend
+npm install express mongoose cors dotenv multer bcryptjs
+<span class="c"># les secrets restent en local, jamais dans Git</span>
+<span class="k">cp</span> .env.example .env</code></pre>
+</div>
+<h2 id="appris">Ce que j'ai appris</h2>
+<p>C'est le projet qui m'a appris à développer une vraie application, à travailler en équipe et à avancer étape par étape sur un projet trop gros pour être fait d'un bloc. Reprendre l'infrastructure et les données en cours de route m'a aussi appris à m'adapter.</p>
+</article>
+</div>
+<nav class="wrap proj-nav" aria-label="Projets">
+<a href="projet-portfolio.html" data-link>← Ce portfolio</a>
+<a href="projet-linux.html" data-link>Projet suivant : Infra Linux à trois serveurs →</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Gabriel Queau, 2026</span>
+      <span>Site auto-hébergé sur mon serveur, <a href="https://github.com/Gab2404/portfolio" target="_blank" rel="noopener noreferrer">code sur GitHub</a></span>
+    </div>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="/app.js?v=11"></script>
+</body>
+
+</html>

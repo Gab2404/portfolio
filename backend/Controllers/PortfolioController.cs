@@ -67,7 +67,7 @@ public sealed class PortfolioController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error fetching README for {Owner}/{Repo}", repo.Owner, repo.Repo);
-            return StatusCode(500, new { error = "Failed to fetch README from GitHub.", detail = ex.Message });
+            return StatusCode(500, new { error = "Failed to fetch README from GitHub." });
         }
 
         // ── 4. Generate AI description ───────────────────────────────────────────
@@ -79,7 +79,7 @@ public sealed class PortfolioController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error generating AI description for {Owner}/{Repo}", repo.Owner, repo.Repo);
-            return StatusCode(500, new { error = "AI generation failed.", detail = ex.Message });
+            return StatusCode(500, new { error = "AI generation failed." });
         }
 
         // ── 5. Save to Persistent Cache ──────────────────────────────────────────

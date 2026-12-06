@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Passerelle avec DNS et reverse proxy HTTPS, serveur applicatif conteneurisé et serveur de sauvegarde, le tout supervisé par Prometheus et Grafana." />
+  <meta name="theme-color" content="#0d0b12" />
+  <title>Infra Linux — Gabriel Queau</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/style.css?v=7" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e9d5ff'/><text x='16' y='22.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%230d0b12'>G</text></svg>" />
+</head>
+
+<body data-page="project">
+  <a class="skip" href="#page-content">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="/" class="logo" data-link>Gabriel Queau</a>
+      <nav class="navlinks" aria-label="Sections">
+        <a href="/#apropos" class="nl" data-link data-section="apropos">À propos</a>
+        <a href="/#competences" class="nl" data-link data-section="competences">Compétences</a>
+        <a href="/#projets" class="nl" data-link data-section="projets">Projets</a>
+        <a href="/#contact" class="nl" data-link data-section="contact">Contact</a>
+        <span class="ind" aria-hidden="true"></span>
+      </nav>
+      <a href="/cv.pdf" class="btn btn-outline cv-btn" download="CV_Gabriel_Queau.pdf">Télécharger mon CV</a>
+      <button type="button" class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h14M3 14h14" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-top">
+      <span class="logo">Gabriel Queau</span>
+      <button type="button" class="drawer-close" aria-label="Fermer le menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" /></svg>
+      </button>
+    </div>
+    <nav class="drawer-links" aria-label="Menu mobile">
+      <a href="/#apropos" data-link>À propos</a>
+      <a href="/#competences" data-link>Compétences</a>
+      <a href="/#projets" data-link>Projets</a>
+      <a href="/#contact" data-link>Contact</a>
+    </nav>
+    <div class="drawer-bottom">
+      <p><a href="https://github.com/Gab2404" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/gabriel-queau" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <a href="/cv.pdf" class="btn btn-light" download="CV_Gabriel_Queau.pdf">Télécharger mon CV</a>
+    </div>
+  </div>
+
+  <main id="page-content" tabindex="-1">
+<div class="progress" aria-hidden="true"><span></span></div>
+<section class="wrap proj-hero">
+<p class="eyebrow">Projet Ynov · 2e année · janvier 2026 · 2 min de lecture</p>
+<h1 class="proj-title">Une infra Linux à trois serveurs, supervisée et sauvegardée</h1>
+<p class="lead">Passerelle avec DNS et reverse proxy HTTPS, serveur applicatif conteneurisé et serveur de sauvegarde, le tout supervisé par Prometheus et Grafana.</p>
+<div class="actions"><a class="btn btn-light" href="https://github.com/Gab2404/linux-r-seau2025" target="_blank" rel="noopener noreferrer">Voir le code ↗</a></div>
+</section>
+<div class="wrap proj-layout">
+<aside class="toc" aria-label="Sur cette page">
+<p class="toc-title">Sur cette page</p>
+<a href="#objectif" class="toc-link">L’objectif</a><a href="#architecture" class="toc-link">Architecture</a><a href="#supervision" class="toc-link">Supervision</a><a href="#securite" class="toc-link">Sécurité</a><a href="#appris" class="toc-link">Ce que j’ai appris</a>
+</aside>
+<article class="prose">
+<h2 id="objectif">L'objectif</h2>
+<p>Monter une petite infrastructure complète comme en entreprise : un point d'entrée unique, une application conteneurisée, des sauvegardes automatiques et une supervision de l'ensemble. Le tout sur trois machines virtuelles Ubuntu Server 22.04.</p>
+<h2 id="architecture">Trois serveurs, trois rôles</h2>
+<p>Chaque VM a deux cartes réseau : une en NAT pour l'accès à Internet, une sur le réseau interne <code>192.168.1.0/24</code> où les serveurs communiquent entre eux.</p>
+<div class="table-wrap"><table><thead><tr><th>Serveur</th><th>IP</th><th>Rôle</th><th>Services</th></tr></thead><tbody><tr><td>Gateway</td><td><span class="nw">192.168.1.10</span></td><td>Point d'entrée</td><td>DNS dnsmasq, reverse proxy HTTPS Nginx, Prometheus, Grafana</td></tr><tr><td>App</td><td><span class="nw">192.168.1.11</span></td><td>Application</td><td>Docker Compose : Nginx et MySQL 8</td></tr><tr><td>Backup</td><td><span class="nw">192.168.1.12</span></td><td>Sauvegardes</td><td>rsync, cron, script backup.sh avec journal</td></tr></tbody></table></div>
+<h2 id="supervision">Supervision et sauvegardes</h2>
+<p>Chaque serveur expose ses métriques avec node-exporter sur le port 9100. Prometheus les collecte sur la passerelle et Grafana les affiche dans des tableaux de bord. Côté sauvegarde, un script lancé chaque nuit à 2 h par cron copie les données du serveur applicatif vers le serveur Backup avec rsync, en SSH par clés, garde sept jours d'historique et journalise chaque exécution.</p>
+<figure class="boxes"><div><div>node-exporter</div><div>port 9100, sur les 3 VM</div></div><div><div>Prometheus</div><div>collecte, port 9091</div></div><div><div>Grafana</div><div>tableaux de bord, port 3001</div></div></figure>
+<h2 id="securite">Sécurité</h2>
+<div class="code"><div class="code-head"><span>crontab et backup.sh</span><button type="button" class="copy">Copier</button></div>
+<pre tabindex="0"><code><span class="c"># tous les jours à 2 h, depuis le serveur Backup</span>
+<span class="k">0 2 * * *</span> /home/adminn/backup/backup.sh
+
+<span class="c"># extrait de backup.sh : copie incrémentale via SSH, puis rétention 7 jours</span>
+<span class="k">rsync</span> -avz --delete <span class="s">"$SOURCE_USER@$SOURCE_HOST:$SOURCE_PATH/"</span> <span class="s">"$BACKUP_DIR/app_$DATE/"</span>
+<span class="k">find</span> <span class="s">"$BACKUP_DIR"</span> -type d -name <span class="s">"app_*"</span> -mtime +7 -exec rm -rf {} \;</code></pre>
+</div>
+<p>L'idée : exposer le minimum et séparer ce qui peut l'être.</p>
+<ul>
+<li>Réseau interne isolé : rien n'est joignable directement depuis Internet, seuls les ports nécessaires sont redirigés vers la passerelle.</li>
+<li>HTTPS sur le reverse proxy avec un certificat généré par OpenSSL (auto-signé, le projet tournant en labo) et SSH uniquement par clés.</li>
+<li>Chaque service sur sa propre VM et dans son conteneur, selon le principe du moindre privilège.</li>
+<li>Sauvegardes sur un serveur dédié, transférées en SSH et toutes journalisées.</li>
+</ul>
+<p>Pour aller plus loin : un pare-feu UFW sur chaque VM, Fail2ban contre le bruteforce SSH, des sauvegardes chiffrées avec GPG et un certificat Let's Encrypt reconnu par les navigateurs.</p>
+<h2 id="appris">Ce que j'ai appris</h2>
+<p>Ce projet m'a appris à penser une infrastructure comme un tout : chaque serveur a un rôle précis, et ce qui n'est ni supervisé ni sauvegardé finit toujours par poser problème. La suite logique serait d'automatiser tout le déploiement avec Ansible, pour pouvoir reconstruire l'infra en une commande.</p>
+</article>
+</div>
+<nav class="wrap proj-nav" aria-label="Projets">
+<a href="projet-solo-traveler.html" data-link>← Solo Traveler</a>
+<a href="projet-windows-server.html" data-link>Projet suivant : Domaine Windows Server 2025 →</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Gabriel Queau, 2026</span>
+      <span>Site auto-hébergé sur mon serveur, <a href="https://github.com/Gab2404/portfolio" target="_blank" rel="noopener noreferrer">code sur GitHub</a></span>
+    </div>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="/app.js?v=11"></script>
+</body>
+
+</html>

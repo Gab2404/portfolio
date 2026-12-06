@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Un site et une API en C# que j&#x27;héberge moi-même sur un VPS Ubuntu, derrière Nginx, avec HTTPS automatisé et un backend jamais exposé à Internet." />
+  <meta name="theme-color" content="#0d0b12" />
+  <title>Ce portfolio — Gabriel Queau</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/style.css?v=7" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e9d5ff'/><text x='16' y='22.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%230d0b12'>G</text></svg>" />
+</head>
+
+<body data-page="project">
+  <a class="skip" href="#page-content">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="/" class="logo" data-link>Gabriel Queau</a>
+      <nav class="navlinks" aria-label="Sections">
+        <a href="/#apropos" class="nl" data-link data-section="apropos">À propos</a>
+        <a href="/#competences" class="nl" data-link data-section="competences">Compétences</a>
+        <a href="/#projets" class="nl" data-link data-section="projets">Projets</a>
+        <a href="/#contact" class="nl" data-link data-section="contact">Contact</a>
+        <span class="ind" aria-hidden="true"></span>
+      </nav>
+      <a href="/cv.pdf" class="btn btn-outline cv-btn" download="CV_Gabriel_Queau.pdf">Télécharger mon CV</a>
+      <button type="button" class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h14M3 14h14" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-top">
+      <span class="logo">Gabriel Queau</span>
+      <button type="button" class="drawer-close" aria-label="Fermer le menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" /></svg>
+      </button>
+    </div>
+    <nav class="drawer-links" aria-label="Menu mobile">
+      <a href="/#apropos" data-link>À propos</a>
+      <a href="/#competences" data-link>Compétences</a>
+      <a href="/#projets" data-link>Projets</a>
+      <a href="/#contact" data-link>Contact</a>
+    </nav>
+    <div class="drawer-bottom">
+      <p><a href="https://github.com/Gab2404" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/gabriel-queau" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <a href="/cv.pdf" class="btn btn-light" download="CV_Gabriel_Queau.pdf">Télécharger mon CV</a>
+    </div>
+  </div>
+
+  <main id="page-content" tabindex="-1">
+<div class="progress" aria-hidden="true"><span></span></div>
+<section class="wrap proj-hero">
+<p class="eyebrow">Projet perso · 2026 · 2 min de lecture</p>
+<h1 class="proj-title">Ce portfolio, de la première ligne au serveur en production</h1>
+<p class="lead">Un site et une API en C# que j'héberge moi-même sur un VPS Ubuntu, derrière Nginx, avec HTTPS automatisé et un backend jamais exposé à Internet.</p>
+<div class="actions"><a class="btn btn-light" href="https://github.com/Gab2404/portfolio" target="_blank" rel="noopener noreferrer">Voir le code ↗</a><a class="btn btn-ghost" href="https://gabriel-queau-portfolio.online" target="_blank" rel="noopener noreferrer">Site en ligne ↗</a></div>
+</section>
+<div class="wrap proj-layout">
+<aside class="toc" aria-label="Sur cette page">
+<p class="toc-title">Sur cette page</p>
+<a href="#contexte" class="toc-link">Pourquoi ce projet</a><a href="#architecture" class="toc-link">Architecture</a><a href="#securite" class="toc-link">Sécurité</a><a href="#deploiement" class="toc-link">Déploiement</a><a href="#appris" class="toc-link">Ce que j’ai appris</a>
+</aside>
+<article class="prose">
+<h2 id="contexte">Pourquoi ce projet</h2>
+<p>Je voulais un portfolio qui montre ce que je sais faire plutôt que de le dire. Le site lui-même est donc le projet : je l'ai codé, conteneurisé, déployé et sécurisé de bout en bout sur mon propre serveur.</p>
+<p>C'est aussi mon terrain d'essai : un vrai service exposé sur Internet, où je peux appliquer ce que j'apprends en cours et voir ce que ça donne en conditions réelles.</p>
+
+<h2 id="architecture">Deux conteneurs, un seul point d'entrée</h2>
+<p>Nginx est le seul service exposé. Il termine le TLS, sert les pages statiques et transmet les appels <code>/api/</code> à l'API, qui n'écoute que sur le réseau Docker interne.</p>
+<figure class="boxes">
+<div><div>Navigateur</div><div>HTTPS 443</div></div>
+<div><div>Nginx</div><div>TLS, statique, proxy</div></div>
+<div><div>API .NET</div><div>port 8080 interne</div></div>
+<div><div>GitHub, Gemini</div><div>appels sortants</div></div>
+</figure>
+<div class="code"><div class="code-head"><span>docker-compose.yml</span><button type="button" class="copy">Copier</button></div>
+<pre tabindex="0"><code><span class="k">backend</span>:
+  <span class="k">build</span>: ./backend
+  <span class="k">environment</span>:
+    - AiApiKey=${AI_API_KEY}      <span class="c"># injecté depuis .env</span>
+  <span class="k">networks</span>: [internal]
+  <span class="k">expose</span>: [<span class="s">"8080"</span>]          <span class="c"># aucun port publié sur l'hôte</span>
+
+<span class="k">frontend</span>:
+  <span class="k">build</span>: ./frontend
+  <span class="k">ports</span>: [<span class="s">"80:80"</span>, <span class="s">"443:443"</span>]
+  <span class="k">depends_on</span>:
+    <span class="k">backend</span>: { <span class="k">condition</span>: service_healthy }</code></pre>
+</div>
+
+<h2 id="securite">Sécurité : réduire la surface d'attaque</h2>
+<ul>
+<li>Pare-feu UFW sur l'hôte : seuls 22, 80 et 443 sont ouverts, SSH par clé uniquement.</li>
+<li>Redirection permanente de HTTP vers HTTPS et en-têtes de sécurité côté Nginx.</li>
+<li>API lancée avec un utilisateur non-root dans son conteneur.</li>
+<li>Aucun secret dans le dépôt : clés dans un <code>.env</code> en chmod 600 sur le serveur.</li>
+</ul>
+
+<h2 id="deploiement">Certificats renouvelés tout seuls</h2>
+<p>Certbot vérifie chaque nuit si le certificat Let's Encrypt approche de son expiration. S'il est renouvelé, Nginx redémarre pour le prendre en compte.</p>
+<div class="code"><div class="code-head"><span>crontab</span><button type="button" class="copy">Copier</button></div>
+<pre tabindex="0"><code><span class="c"># tous les jours à 3 h</span>
+<span class="k">0 3 * * *</span> certbot renew --quiet --deploy-hook <span class="s">"docker compose restart frontend"</span></code></pre>
+</div>
+
+<h2 id="appris">Ce que j'ai appris, et ce que je referais autrement</h2>
+<p>Ce projet m'a appris à aller jusqu'au bout : passer d'un code qui tourne sur ma machine à un service en ligne qu'il faut protéger et maintenir dans la durée. Chaque choix, du pare-feu au renouvellement des certificats, a une conséquence directe sur la sécurité du site.</p>
+<p>Prochaines améliorations : un volume Docker pour que le cache survive aux mises à jour, une limite de requêtes sur l'analyseur, et une API qui n'accepte plus que les appels venant de mon domaine.</p>
+</article>
+</div>
+<nav class="wrap proj-nav" aria-label="Projets">
+<a href="/#projets" data-link>← Tous les projets</a>
+<a href="projet-solo-traveler.html" data-link>Projet suivant : Solo Traveler →</a>
+</nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Gabriel Queau, 2026</span>
+      <span>Site auto-hébergé sur mon serveur, <a href="https://github.com/Gab2404/portfolio" target="_blank" rel="noopener noreferrer">code sur GitHub</a></span>
+    </div>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="/app.js?v=11"></script>
+</body>
+
+</html>

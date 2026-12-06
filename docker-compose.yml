@@ -32,7 +32,13 @@ services:
     container_name: portfolio-frontend
     restart: unless-stopped
     ports:
-      - "80:80"        # Only this port is exposed to the host/internet
+      - "80:80"        # HTTP, redirected to HTTPS by nginx
+      - "443:443"      # HTTPS
+    volumes:
+      # Certbot's files are symlinks: Docker resolves them at container start,
+      # so the renew hook must restart the frontend (see README).
+      - /etc/letsencrypt/live/gabriel-queau-portfolio.online/fullchain.pem:/etc/nginx/ssl/fullchain.pem:ro
+      - /etc/letsencrypt/live/gabriel-queau-portfolio.online/privkey.pem:/etc/nginx/ssl/privkey.pem:ro
     networks:
       - internal
     depends_on:

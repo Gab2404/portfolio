@@ -4,121 +4,194 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-    content="Gabriel Queau — Étudiant en Infrastructure, Réseau &amp; Cybersécurité. Portfolio technique avec analyseur de projets GitHub IA." />
-  <meta name="theme-color" content="#09090b" />
-  <title>G.QUEAU — Infrastructure &amp; Cybersécurité</title>
+  <meta name="description" content="Gabriel Queau, étudiant en 3e année à Ynov : cybersécurité, systèmes et réseaux. Projets, compétences et contact." />
+  <meta name="theme-color" content="#0d0b12" />
+  <title>Gabriel Queau — Cybersécurité, systèmes et réseaux</title>
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="style.css?v=4" />
-
-  <!-- Favicon -->
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="stylesheet" href="/style.css?v=7" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e9d5ff'/><text x='16' y='22.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%230d0b12'>G</text></svg>" />
 </head>
 
-<body>
+<body data-page="home">
+  <a class="skip" href="#page-content">Aller au contenu</a>
 
-  <!-- Vignette radial glows -->
-  <div class="vignette" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="/" class="logo" data-link>Gabriel Queau</a>
+      <nav class="navlinks" aria-label="Sections">
+        <a href="/#apropos" class="nl" data-link data-section="apropos">À propos</a>
+        <a href="/#competences" class="nl" data-link data-section="competences">Compétences</a>
+        <a href="/#projets" class="nl" data-link data-section="projets">Projets</a>
+        <a href="/#contact" class="nl" data-link data-section="contact">Contact</a>
+        <span class="ind" aria-hidden="true"></span>
+      </nav>
+      <a href="/cv.pdf" class="btn btn-outline cv-btn" download="CV_Gabriel_Queau.pdf">Télécharger mon CV</a>
+      <button type="button" class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h14M3 14h14" /></svg>
+      </button>
+    </div>
+  </header>
 
-  <!-- Page Transition Overlay -->
-  <div class="page-transition-overlay" aria-hidden="true"></div>
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-top">
+      <span class="logo">Gabriel Queau</span>
+      <button type="button" class="drawer-close" aria-label="Fermer le menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" /></svg>
+      </button>
+    </div>
+    <nav class="drawer-links" aria-label="Menu mobile">
+      <a href="/#apropos" data-link>À propos</a>
+      <a href="/#competences" data-link>Compétences</a>
+      <a href="/#projets" data-link>Projets</a>
+      <a href="/#contact" data-link>Contact</a>
+    </nav>
+    <div class="drawer-bottom">
+      <p><a href="https://github.com/Gab2404" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/gabriel-queau" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <a href="/cv.pdf" class="btn btn-light" download="CV_Gabriel_Queau.pdf">Télécharger mon CV</a>
+    </div>
+  </div>
 
-  <!-- ── Navbar ── -->
-  <nav class="navbar" role="navigation" aria-label="Navigation principale">
-    <a href="/index.html" class="nav-logo" data-link>G.QUEAU</a>
-    <ul class="nav-links" role="list">
-      <li><a href="/index.html" class="nav-link" data-link>À propos</a></li>
-      <li><a href="/projects.html" class="nav-link" data-link>Projets</a></li>
-      <li><a href="/contact.html" class="nav-link" data-link>Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- ── Main Content ── -->
-  <main id="page-content">
-
-    <!-- ══ HERO ══ -->
-    <section class="hero" id="home" aria-label="Introduction">
-      <div class="hero-inner container">
-
-        <p class="hero-label reveal">// INFRA_RESEAU_CYBERSECURITE.sh</p>
-
-        <h1 class="hero-title reveal reveal-delay-1">
-          Gabriel<br><span class="gradient-text">Queau.</span>
-        </h1>
-
-        <p class="hero-sub reveal reveal-delay-2">
-          Étudiant en Infrastructure, Réseau &amp; Cybersécurité.<br>
-        </p>
-
-        <div class="hero-cta reveal reveal-delay-3">
-          <a href="/projects.html" class="btn btn-primary" data-link>
-            <span class="btn-text">Analyser un projet</span>
-            <span class="btn-arrow" aria-hidden="true">→</span>
-          </a>
-          <a href="/contact.html" class="btn btn-ghost" data-link>Me contacter</a>
+  <main id="page-content" tabindex="-1">
+    <section class="wrap hero" id="top">
+      <div class="hero-text">
+        <p class="eyebrow in1"><span class="dot" aria-hidden="true"></span>Cybersécurité, systèmes et réseaux à Ynov</p>
+        <h1 class="hero-title in2">Je sécurise des infras, et je sais les monter moi-même.</h1>
+        <p class="lead in3">La cybersécurité est mon point de départ : durcir un serveur, fermer ce qui n'a pas à être ouvert, comprendre comment une attaque passe. Pour bien protéger un système, je le monte moi-même. Ce site en est la preuve, je l'héberge et je le sécurise sur mon propre serveur.</p>
+        <div class="actions in3">
+          <a href="/#projets" class="btn btn-accent" data-link>Voir mes projets</a>
+          <a href="/#contact" class="btn btn-ghost" data-link>Me contacter</a>
         </div>
-
       </div>
-      <div class="hero-grid" aria-hidden="true"></div>
+
+      <figure class="infra in4">
+        <figcaption>L'infrastructure qui héberge ce site, montée et sécurisée par moi</figcaption>
+        <div class="node node-center">Ton navigateur</div>
+        <div class="link"><span class="wire wire-accent"><span class="pk"></span></span><span class="mono accent">HTTPS · 443</span></div>
+        <div class="zone">
+          <div class="zone-head"><strong>VPS Ubuntu Server</strong><span class="mono">UFW : 22 · 80 · 443</span></div>
+          <div class="node node-accent"><strong>Nginx</strong><span>Reverse proxy, TLS Let's Encrypt, renouvellement auto</span></div>
+          <div class="link"><span class="wire"><span class="pk" style="animation-delay: .8s"></span></span><span class="mono">réseau Docker interne</span></div>
+          <div class="node"><strong>API ASP.NET Core</strong><span class="muted">Utilisateur non-root, aucun port exposé, cache disque</span></div>
+        </div>
+        <div class="link"><span class="wire"><span class="pk" style="animation-delay: 1.6s"></span></span><span class="mono">appels sortants</span></div>
+        <div class="node-pair">
+          <div class="node node-line">API GitHub</div>
+          <div class="node node-line">API Gemini</div>
+        </div>
+      </figure>
     </section>
 
-    <!-- ══ À PROPOS ══ -->
-    <section class="section" id="about" aria-label="À propos">
-      <div class="container">
+    <section class="wrap about" id="apropos">
+      <h2 class="h2">Qui je suis</h2>
+      <div class="about-text">
+        <p>Je m'appelle Gabriel, je suis en 3e année à Ynov. Avant ça, j'ai passé un bac STI2D au lycée de la Mer, à Gujan-Mestras.</p>
+        <p>Tout est parti des jeux vidéo. À force de jouer, j'ai voulu comprendre comment fonctionnait la triche, puis comment on s'en protège. Je me suis documenté petit à petit, et cette curiosité est devenue un vrai intérêt pour la cybersécurité.</p>
+        <p>En dehors des cours, je fais de la musculation et de la photo en amateur, et j'aime partir en petits voyages pour découvrir de nouveaux endroits. J'aime aussi comprendre les gens et ce qui les passionne : la sociologie et la psychologie m'intéressent beaucoup. Si je n'avais pas choisi l'informatique, j'aurais sûrement étudié la psycho.</p>
+      </div>
+    </section>
 
-        <span class="section-label reveal">// A_PROPOS.BAT</span>
-        <h2 class="section-title reveal reveal-delay-1">Qui suis-je<span class="dot">.</span></h2>
-        <p class="section-sub reveal reveal-delay-2">
-          Étudiant en 3ème année à Ynov, spécialisé en systèmes, réseaux et sécurité.
-          Je construis des infrastructures robustes et automatise tout ce qui peut l'être.
-        </p>
-
-        <div class="about-grid">
-
-          <div class="about-card card-spotlight reveal reveal-delay-2">
-            <span class="card-icon" aria-hidden="true">🛡️</span>
+    <section class="band" id="competences">
+      <div class="wrap">
+        <h2 class="h2">Ce que je sais faire aujourd'hui</h2>
+        <div class="cols3">
+          <div class="skill">
             <h3>Cybersécurité</h3>
-            <p>Analyse de vulnérabilités, durcissement de systèmes, gestion des risques et conformité aux bonnes
-              pratiques de sécurité.</p>
+            <p>Durcissement de serveurs Linux et Windows, pare-feu, certificats TLS, gestion des secrets, droits et GPO, analyse de vulnérabilités.</p>
           </div>
-
-          <div class="about-card card-spotlight reveal reveal-delay-3">
-            <span class="card-icon" aria-hidden="true">🌐</span>
-            <h3>Infrastructure &amp; Réseau</h3>
-            <p>Architecture réseau, virtualisation, déploiement cloud Azure, automatisation avec Ansible et
-              conteneurisation Docker.</p>
+          <div class="skill">
+            <h3>Réseau et systèmes</h3>
+            <p>Architecture réseau, VLAN et routage, administration Linux et Windows Server, Active Directory, virtualisation.</p>
           </div>
-
-          <div class="about-card card-spotlight reveal reveal-delay-4">
-            <span class="card-icon" aria-hidden="true">⚙️</span>
-            <h3>Développement</h3>
-            <p>APIs REST en C# ASP.NET Core, scripting Bash/PowerShell, Infrastructure-as-Code avec Bicep et Terraform.
-            </p>
+          <div class="skill">
+            <h3>Automatisation</h3>
+            <p>Docker et Compose, Ansible, Terraform et Bicep sur Azure, scripts Bash et PowerShell, API en C#.</p>
           </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="wrap projects" id="projets">
+      <div class="section-head">
+        <h2 class="h2">Projets</h2>
+        <a href="https://github.com/Gab2404" target="_blank" rel="noopener noreferrer">Tout voir sur GitHub ↗</a>
+      </div>
+      <div class="plist">
+        <a href="/projet-portfolio.html" class="prow" data-link>
+          <div><span class="ptitle">Ce portfolio</span><span class="pctx">Projet perso, 2026</span></div>
+          <div><span class="pdesc">Site et API en C# déployés et sécurisés sur mon propre VPS : backend jamais exposé, pare-feu UFW, HTTPS automatisé.</span><span class="pstack">Docker · Nginx · ASP.NET Core · Ubuntu Server</span></div>
+          <span class="arr">Lire le projet →</span>
+        </a>
+        <a href="/projet-solo-traveler.html" class="prow" data-link>
+          <div><span class="ptitle">Solo Traveler</span><span class="pctx">Projet Ydays, Ynov</span></div>
+          <div><span class="pdesc">Application web et mobile pour voyageurs solo : carte des lieux, photos, comptes utilisateurs. Projet d'équipe des Ydays.</span><span class="pstack">React · Express · MongoDB · Expo</span></div>
+          <span class="arr">Lire le projet →</span>
+        </a>
+        <a href="/projet-linux.html" class="prow" data-link>
+          <div><span class="ptitle">Infra Linux à trois serveurs</span><span class="pctx">Projet Ynov, 2e année</span></div>
+          <div><span class="pdesc">Trois VM Ubuntu : passerelle avec DNS et reverse proxy HTTPS, serveur applicatif Docker, serveur de sauvegarde, le tout supervisé.</span><span class="pstack">Ubuntu · Nginx · Docker · Prometheus · Grafana · rsync</span></div>
+          <span class="arr">Lire le projet →</span>
+        </a>
+        <a href="/projet-windows-server.html" class="prow" data-link>
+          <div><span class="ptitle">Domaine Windows Server 2025</span><span class="pctx">TP Ynov, 2e année</span></div>
+          <div><span class="pdesc">Contrôleur de domaine en version Core, DNS, DHCP, partage de fichiers avec droits NTFS et GPO par service.</span><span class="pstack">Windows Server · AD DS · PowerShell · GPO</span></div>
+          <span class="arr">Lire le projet →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap lab" id="labo">
+      <div class="panel lab-panel">
+        <div>
+          <h2 class="h3">Le labo : analyser un dépôt</h2>
+          <p class="muted">Un petit outil que j'ai codé pour ce site : colle un lien GitHub public, mon API lit le README et en fait une fiche technique.</p>
+        </div>
+        <form id="analyzer-form" class="lab-form" novalidate>
+          <label for="repo-url" class="sr-only">Lien du dépôt GitHub</label>
+          <input id="repo-url" type="url" inputmode="url" placeholder="https://github.com/utilisateur/depot" autocomplete="off" spellcheck="false" required />
+          <button id="analyze-btn" type="submit" class="btn btn-light">Analyser</button>
+        </form>
+      </div>
+      <p id="lab-status" class="lab-status" role="status" aria-live="polite"></p>
+      <div id="lab-result" class="panel lab-result" hidden>
+        <div class="lab-result-head">
+          <h3 id="res-name"></h3>
+          <a id="res-link" target="_blank" rel="noopener noreferrer">Voir le dépôt ↗</a>
+        </div>
+        <p id="res-objective"></p>
+        <ul id="res-points"></ul>
+        <p id="res-stack" class="pstack"></p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 class="contact-title">Une question, un projet, ou juste envie d'échanger ?</h2>
+          <p class="muted">Je réponds avec plaisir, par mail ou sur LinkedIn.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:gabriel.queau@ynov.com" class="crow">gabriel.queau@ynov.com <span class="arr" aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/gabriel-queau" target="_blank" rel="noopener noreferrer" class="crow">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Gab2404" target="_blank" rel="noopener noreferrer" class="crow">GitHub <span class="arr" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ── Footer ── -->
-  <footer class="footer" role="contentinfo">
-    <p class="mono">G.QUEAU — Infrastructure · Réseau · Cybersécurité</p>
-    <p class="footer-stack">Built with ASP.NET Core · Gemini AI · Nginx · Docker</p>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Gabriel Queau, 2026</span>
+      <span>Site auto-hébergé sur mon serveur, <a href="https://github.com/Gab2404/portfolio" target="_blank" rel="noopener noreferrer">code sur GitHub</a></span>
+    </div>
   </footer>
 
-  <button class="back-top" id="back-top" aria-label="Retour en haut de page" title="Retour en haut">↑</button>
-  <script src="app.js?v=7"></script>
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="/app.js?v=11"></script>
 </body>
 
 </html>

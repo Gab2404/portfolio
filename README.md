@@ -59,7 +59,7 @@ L'application repose sur une architecture découplée orientée **Zero Trust int
 |  |   |  - Image : Nginx Alpine (Reverse Proxy, SSL Termination & Serveur de fichiers statiques)|   |  |
 |  |   |  - Ports hôte : 80:80 et 443:443 (Seul point d'entrée exposé de l'infrastructure)      |   |  |
 |  |   |  - Volumes : Certificats Let's Encrypt montés en lecture seule (/etc/nginx/ssl:ro)      |   |  |
-|  |   |  - Routage SPA (/index.html, /projects.html, /contact.html) & Cache headers             |   |  |
+|  |   |  - Routage SPA (/index.html, /projet-*.html) & Cache headers                          |   |  |
 |  |   |  - Proxy Pass : /api/* ====> http://backend:8080/api/* (via DNS interne Docker)         |   |  |
 |  |   +-----------------------------------------------------------------------------------------+   |  |
 |  |                                               |                                                 |  |
@@ -131,15 +131,14 @@ Ce portfolio applique rigoureusement les standards de sécurité et d'ingénieri
   - **`detailedPoints`** : Liste analytique de 4 à 5 points clés sur la sécurité, le réseau, la stack et l'infrastructure.
   - **`techStack`** : Détection automatique des langages et outils sous forme de badges.
 
-### 2. 📁 Galerie de Projets Mis en Cache
-- Affichage dynamique de mes projets phares au chargement de `/projects.html`.
-- Disponibilité et vitesse garanties par le cache serveur en C#.
+### 2. 📁 Pages projet rédigées
+- Une page par projet (`projet-*.html`) : contexte, architecture, sécurité, ce que j'ai appris.
+- Barre de progression de lecture, sommaire qui suit le défilement, blocs de code avec bouton « Copier ».
 
-### 3. 🎨 SPA Vanilla JS & Design Premium
-- **Routage client sans rechargement** : Transition fluide par un rideau visuel synchronisé (`page-transition-overlay`).
-- **Design System Dark Mode** : Palette sombre (`#09090b`), accents *Bleu Cyber* (`#38bdf8`) et *Glassmorphism*.
-- **Spotlight Magnétique** : Effet de lueur radiale dynamique qui suit le curseur de la souris sur les cartes de projets (`.card-spotlight`).
-- **Accessibilité (a11y)** : Support complet de `prefers-reduced-motion` pour désactiver les animations pour les utilisateurs sensibles.
+### 3. 🎨 Front Vanilla JS, noir et violet
+- **Navigation sans rechargement** : fondu sobre entre les pages (sortie floutée, entrée qui remonte), menu fixe avec un trait qui glisse sous la section active, menu plein écran sur mobile.
+- **Curseur personnalisé** : un point qui s'agrandit sur les liens et devient une barre sur le texte, uniquement à la souris.
+- **Accessibilité (a11y)** : lien d'évitement, focus visible, contrastes vérifiés avec axe-core, animations coupées avec `prefers-reduced-motion`.
 
 ---
 
