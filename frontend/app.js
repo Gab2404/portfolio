@@ -157,6 +157,34 @@ function closeDrawer(restoreFocus = true) {
   if (restoreFocus) burger.focus({ preventScroll: true });
 }
 
+// ── CV : aperçu dans une fenêtre, puis téléchargement ─────────────────────────
+// Une image plutôt qu'un <iframe> du PDF : les navigateurs mobiles n'affichent pas les PDF intégrés.
+let cvModal = null;
+function openCv() {
+  closeDrawer(false);
+  if (!cvModal) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <dialog class="cv-modal" aria-labelledby="cv-title">
+        <div class="cv-head">
+          <h2 id="cv-title">Mon CV</h2>
+          <a href="/cv.pdf" class="btn btn-accent" download="CV_Gabriel_Queau.pdf">Télécharger le PDF</a>
+          <button type="button" class="cv-close" aria-label="Fermer l'aperçu du CV">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" /></svg>
+          </button>
+        </div>
+        <div class="cv-body">
+          <img src="/cv-apercu.png?v=1" width="1588" height="2246" alt="Aperçu du CV de Gabriel Queau. La version texte est dans le PDF à télécharger." />
+        </div>
+      </dialog>`);
+    cvModal = document.body.lastElementChild;
+    cvModal.addEventListener('close', () => { document.body.style.overflow = ''; });
+    // un clic sur le fond (hors du contenu) ferme la fenêtre
+    cvModal.addEventListener('click', (e) => { if (e.target === cvModal) cvModal.close(); });
+  }
+  document.body.style.overflow = 'hidden';
+  cvModal.showModal();
+}
+
 // ── Le labo : analyseur de dépôt GitHub ───────────────────────────────────────
 function labError(status) {
   if (status === 400) return "Ce lien ne ressemble pas à un dépôt GitHub (https://github.com/utilisateur/depot).";
@@ -252,8 +280,14 @@ document.addEventListener('click', (e) => {
   }
   if (e.target.closest('.burger')) { openDrawer(); return; }
   if (e.target.closest('.drawer-close')) { closeDrawer(); return; }
+  if (e.target.closest('.cv-close')) { cvModal.close(); return; }
 
   const a = e.target.closest('a');
+  if (a && a.hasAttribute('data-cv') && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    openCv();
+    return;
+  }
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !isInternal(a)) return;
   e.preventDefault();
   closeDrawer(false);

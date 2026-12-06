@@ -3,7 +3,7 @@
 <div align="center">
 
 ![Status: Production Ready](https://img.shields.io/badge/Status-Production%20Ready-00f2fe?style=for-the-badge)
-![Ubuntu Server](https://img.shields.io/badge/Ubuntu%20Server-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
+![Proxmox VE](https://img.shields.io/badge/Proxmox%20VE-E57000?style=for-the-badge&logo=proxmox&logoColor=white)
 ![Let's Encrypt](https://img.shields.io/badge/Let's%20Encrypt-003A70?style=for-the-badge&logo=letsencrypt&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
@@ -15,7 +15,7 @@
 
 **Une application web full-stack conteneurisée de production, conçue pour démontrer une double expertise en Infrastructure / Cybersécurité et Développement Logiciel.**
 
-[Vue d'ensemble](#-à-propos--cas-dusage) • [Architecture Infrastructure](#-architecture-réseau--infrastructure) • [Sécurité & DevOps](#-sécurité--devops-bonnes-pratiques) • [Fonctionnalités](#-fonctionnalités-clés) • [Déploiement Production](#-déploiement-production-vps-ubuntu--docker) • [Dev Local](#-installation-locale--développement)
+[Vue d'ensemble](#-à-propos--cas-dusage) • [Architecture Infrastructure](#-architecture-réseau--infrastructure) • [Sécurité & DevOps](#-sécurité--devops-bonnes-pratiques) • [Fonctionnalités](#-fonctionnalités-clés) • [Déploiement Production](#-déploiement-production-proxmox-lxc--docker) • [Dev Local](#-installation-locale--développement)
 
 </div>
 
@@ -23,11 +23,11 @@
 
 ## 🎯 À propos & Cas d'usage
 
-Ce projet est une **application de production hébergée sur un VPS (Ubuntu Server)** et accessible publiquement via nom de domaine sécurisé en HTTPS. Il est conçu pour présenter mes projets techniques et permettre l'analyse automatisée par IA (Google Gemini) de n'importe quel dépôt GitHub public à travers une API C# ASP.NET Core intermédiaire.
+Ce projet est une **application de production auto-hébergée sur mon serveur Proxmox, dans un conteneur LXC Debian** et accessible publiquement via nom de domaine sécurisé en HTTPS. Il est conçu pour présenter mes projets techniques et permettre l'analyse automatisée par IA (Google Gemini) de n'importe quel dépôt GitHub public à travers une API C# ASP.NET Core intermédiaire.
 
 ### Raisons d'être et pertinence technique :
 1. **Expertise Infrastructure & DevOps** : Architecture conteneurisée en micro-services sur réseau virtuel Docker isolé (*Zero Trust*), reverse proxy sécurisé sous Nginx et automatisation complète du cycle de vie des certificats SSL/TLS.
-2. **Ingénierie de Sécurité (Cyber)** : Hardening serveur (UFW, SSL Termination Let's Encrypt, conteneurs non-root, en-têtes HTTP de sécurité) et stricte isolation des secrets selon la méthodologie *12-Factor App*.
+2. **Ingénierie de Sécurité (Cyber)** : Hardening serveur (exposition limitée aux ports 80/443, SSL Termination Let's Encrypt, conteneurs non-root, en-têtes HTTP de sécurité) et stricte isolation des secrets selon la méthodologie *12-Factor App*.
 3. **Intégration d'IA Appliquée** : Utilisation de l'API **Google Gemini** avec un *prompt engineering* ciblé pour traduire des choix techniques complexes en insights clairs pour les recruteurs techniques et responsables d'infrastructure.
 4. **Performance & Résilience** : Mécanisme de cache persistant côté serveur en C# pour garantir des temps de réponse inférieurs à 5 ms et protéger l'application contre les quotas ou pannes d'APIs externes.
 
@@ -47,9 +47,9 @@ L'application repose sur une architecture découplée orientée **Zero Trust int
                                             (Trafic HTTPS)
                                                    v
 +-------------------------------------------------------------------------------------------------------+
-|                                     VPS (UBUNTU SERVER) — HÔTE                                        |
-|  * Pare-feu UFW activé (seuls les ports 80/443 et 22 durci sont autorisés)                            |
-|  * Tâche Cron hôte quotidienne à 03h00 : vérification et renouvellement automatique Let's Encrypt     |
+|                          PROXMOX VE — CONTENEUR LXC DEBIAN 13 (nesting=1)                             |
+|  * Seuls les ports 80/443 sont redirigés depuis Internet ; SSH et Proxmox restent sur le LAN          |
+|  * certbot.timer : renouvellement Let's Encrypt, hooks pre/post qui arrêtent puis relancent Nginx     |
 |                                                                                                       |
 |  +-------------------------------------------------------------------------------------------------+  |
 |  |                            RÉSEAU DOCKER BRIDGE ISOLÉ (internal)                                |  |
@@ -90,21 +90,24 @@ L'application repose sur une architecture découplée orientée **Zero Trust int
 
 Ce portfolio applique rigoureusement les standards de sécurité et d'ingénierie système exigés en environnement de production d'entreprise :
 
-### 1. Hébergement & Sécurité Système (Ubuntu Server VPS)
-- **Pare-feu UFW (Uncomplicated Firewall)** : Activé sur l'hôte, configuré pour rejeter par défaut tout trafic entrant non sollicité. Seuls les ports HTTP (80), HTTPS (443) et le port SSH (durci par authentification par clé SSH) sont autorisés.
+### 1. Hébergement & Sécurité Système (Proxmox VE, conteneur LXC)
+- **Pourquoi LXC et pas une VM** : le processeur du serveur (Pentium T4200) n'a pas de VT-x. Sans KVM, une VM est entièrement émulée et inutilisable ; un conteneur LXC partage le noyau de l'hôte et n'en a pas besoin. Docker tourne dans le conteneur (`nesting=1`).
+- **Exposition minimale** : seuls les ports HTTP (80) et HTTPS (443) sont redirigés par la box vers le conteneur. SSH et l'interface Proxmox (8006) ne sont joignables que depuis le réseau local.
 - **Redirection HTTPS Obligatoire** : Le bloc `server` Nginx écoutant sur le port 80 intercepte l'intégralité du trafic clair et renvoie une redirection permanente `301` vers l'équivalent sécurisé `https://`.
 
 ### 2. Isolation Zero Trust Conteneurisée (`bridge` Docker)
 - **Réseau Privé Interne** : Création d'un réseau de pont Docker dédié (`internal`).
 - **Surface d'attaque minimale** : Le conteneur `portfolio-backend` ne déclare **aucun binding de port** vers le serveur hôte. Il est physiquement impossible pour un attaquant d'interroger l'API C# depuis l'extérieur sans passer par les règles d'inspection et de routage du reverse proxy Nginx.
 
-### 3. Terminaison SSL/TLS & Gestion des Certificats (Let's Encrypt + Cron)
-- **Certificats SSL Let's Encrypt** : Générés par Certbot sur le VPS (`fullchain.pem` et `privkey.pem`) et injectés au conteneur Nginx via des **volumes Docker en lecture seule (`:ro`)**.
-- **Automatisation du renouvellement** : Une tâche planifiée (Cron job) est programmée sur l'hôte Ubuntu pour s'exécuter chaque nuit à 03h00. Si un certificat approche de sa date d'expiration, il est renouvelé automatiquement et un hook (`deploy-hook`) redémarre le frontend Nginx sans interruption de service (`docker compose restart frontend`).
+### 3. Terminaison SSL/TLS & Gestion des Certificats (Let's Encrypt)
+- **Certificats SSL Let's Encrypt** : Générés par Certbot (mode `standalone`) dans le conteneur LXC (`fullchain.pem` et `privkey.pem`) et injectés au conteneur Nginx via des **volumes Docker en lecture seule (`:ro`)**.
+- **Automatisation du renouvellement** : le timer systemd `certbot.timer` vérifie deux fois par jour l'échéance du certificat. Le challenge HTTP a besoin du port 80, occupé par Nginx : deux hooks l'arrêtent le temps du challenge puis le relancent, ce qui recharge le certificat (Docker résout les liens symboliques de Certbot au démarrage du conteneur).
 
 ```bash
-# Configuration de la tâche Cron de l'hôte (crontab -e)
-0 3 * * * certbot renew --quiet --deploy-hook "cd /chemin/vers/portfolio && docker compose restart frontend"
+# /etc/letsencrypt/renewal-hooks/pre/stop-frontend.sh
+cd /opt/portfolio && docker compose stop frontend
+# /etc/letsencrypt/renewal-hooks/post/start-frontend.sh
+cd /opt/portfolio && docker compose start frontend
 ```
 
 ### 4. Hardening du Reverse Proxy (Nginx Alpine)
@@ -113,7 +116,7 @@ Ce portfolio applique rigoureusement les standards de sécurité et d'ingénieri
 
 ### 5. Gestion des Secrets (`12-Factor App`)
 - Zéro secret ou identifiant codé en dur dans le dépôt Git ou dans les instructions des `Dockerfile`.
-- En production, les variables critiques (`AI_API_KEY`, `GITHUB_TOKEN`) sont injectées au niveau du VPS via un fichier `.env` restreint (`chmod 600`) lu par Docker Compose.
+- En production, les variables critiques (`AI_API_KEY`, `GITHUB_TOKEN`) sont injectées sur le serveur via un fichier `.env` restreint (`chmod 600`) lu par Docker Compose.
 
 ### 6. Conteneurs Non-Root & Protection par Cache Persistant
 - **Utilisateur Non Privilégié** : L'API ASP.NET Core tourne sous le compte système restreint `1654:1654` dans le conteneur Linux.
@@ -142,12 +145,12 @@ Ce portfolio applique rigoureusement les standards de sécurité et d'ingénieri
 
 ---
 
-## 🐳 Déploiement Production (VPS Ubuntu & Docker)
+## 🐳 Déploiement Production (Proxmox LXC & Docker)
 
 Le projet est entièrement prêt pour le déploiement en commande unique sur serveur Linux avec `docker-compose.yml`.
 
-### 1. Créer le fichier d'environnement sur le VPS
-Dans le répertoire du projet sur l'hôte Ubuntu, créez le fichier `.env` :
+### 1. Créer le fichier d'environnement sur le serveur
+Dans le répertoire du projet (`/opt/portfolio` dans le conteneur), créez le fichier `.env` en `chmod 600` :
 
 ```ini
 # .env (jamais commité dans Git)

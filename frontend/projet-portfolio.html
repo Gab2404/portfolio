@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Un site et une API en C# que j&#x27;héberge moi-même sur un VPS Ubuntu, derrière Nginx, avec HTTPS automatisé et un backend jamais exposé à Internet." />
+  <meta name="description" content="Un site et une API en C# que j&#x27;héberge moi-même sur mon serveur Proxmox, derrière Nginx, avec HTTPS automatisé et un backend jamais exposé à Internet." />
   <meta name="theme-color" content="#0d0b12" />
   <title>Ce portfolio — Gabriel Queau</title>
 
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/style.css?v=7" />
+  <link rel="stylesheet" href="/style.css?v=8" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e9d5ff'/><text x='16' y='22.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%230d0b12'>G</text></svg>" />
 </head>
 
@@ -29,7 +29,7 @@
         <a href="/#contact" class="nl" data-link data-section="contact">Contact</a>
         <span class="ind" aria-hidden="true"></span>
       </nav>
-      <a href="/cv.pdf" class="btn btn-outline cv-btn" download="CV_Gabriel_Queau.pdf">Télécharger mon CV</a>
+      <a href="/cv.pdf" class="btn btn-outline cv-btn" data-cv>Voir mon CV</a>
       <button type="button" class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h14M3 14h14" /></svg>
       </button>
@@ -51,7 +51,7 @@
     </nav>
     <div class="drawer-bottom">
       <p><a href="https://github.com/Gab2404" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/gabriel-queau" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-      <a href="/cv.pdf" class="btn btn-light" download="CV_Gabriel_Queau.pdf">Télécharger mon CV</a>
+      <a href="/cv.pdf" class="btn btn-light" data-cv>Voir mon CV</a>
     </div>
   </div>
 
@@ -60,7 +60,7 @@
 <section class="wrap proj-hero">
 <p class="eyebrow">Projet perso · 2026 · 2 min de lecture</p>
 <h1 class="proj-title">Ce portfolio, de la première ligne au serveur en production</h1>
-<p class="lead">Un site et une API en C# que j'héberge moi-même sur un VPS Ubuntu, derrière Nginx, avec HTTPS automatisé et un backend jamais exposé à Internet.</p>
+<p class="lead">Un site et une API en C# que j'héberge moi-même sur mon serveur Proxmox, derrière Nginx, avec HTTPS automatisé et un backend jamais exposé à Internet.</p>
 <div class="actions"><a class="btn btn-light" href="https://github.com/Gab2404/portfolio" target="_blank" rel="noopener noreferrer">Voir le code ↗</a><a class="btn btn-ghost" href="https://gabriel-queau-portfolio.online" target="_blank" rel="noopener noreferrer">Site en ligne ↗</a></div>
 </section>
 <div class="wrap proj-layout">
@@ -75,6 +75,7 @@
 
 <h2 id="architecture">Deux conteneurs, un seul point d'entrée</h2>
 <p>Nginx est le seul service exposé. Il termine le TLS, sert les pages statiques et transmet les appels <code>/api/</code> à l'API, qui n'écoute que sur le réseau Docker interne.</p>
+<p>Le tout tourne dans un conteneur LXC sur mon serveur Proxmox. Au départ, c'était une VM, mais le processeur du serveur (un Pentium T4200) n'a pas de VT-x : sans accélération KVM, la VM était entièrement émulée, si lente qu'elle ne démarrait plus. Un conteneur LXC partage le noyau de l'hôte et n'a pas besoin de virtualisation matérielle : Docker y tourne à pleine vitesse.</p>
 <figure class="boxes">
 <div><div>Navigateur</div><div>HTTPS 443</div></div>
 <div><div>Nginx</div><div>TLS, statique, proxy</div></div>
@@ -98,22 +99,25 @@
 
 <h2 id="securite">Sécurité : réduire la surface d'attaque</h2>
 <ul>
-<li>Pare-feu UFW sur l'hôte : seuls 22, 80 et 443 sont ouverts, SSH par clé uniquement.</li>
+<li>Seuls les ports 80 et 443 sont redirigés depuis Internet : SSH et l'interface Proxmox ne sont joignables que depuis le réseau local.</li>
 <li>Redirection permanente de HTTP vers HTTPS et en-têtes de sécurité côté Nginx.</li>
 <li>API lancée avec un utilisateur non-root dans son conteneur.</li>
 <li>Aucun secret dans le dépôt : clés dans un <code>.env</code> en chmod 600 sur le serveur.</li>
 </ul>
 
 <h2 id="deploiement">Certificats renouvelés tout seuls</h2>
-<p>Certbot vérifie chaque nuit si le certificat Let's Encrypt approche de son expiration. S'il est renouvelé, Nginx redémarre pour le prendre en compte.</p>
-<div class="code"><div class="code-head"><span>crontab</span><button type="button" class="copy">Copier</button></div>
-<pre tabindex="0"><code><span class="c"># tous les jours à 3 h</span>
-<span class="k">0 3 * * *</span> certbot renew --quiet --deploy-hook <span class="s">"docker compose restart frontend"</span></code></pre>
+<p>Le timer systemd de Certbot vérifie deux fois par jour si le certificat Let's Encrypt approche de son expiration. Pour le renouveler, Certbot doit répondre au challenge HTTP sur le port 80, qu'occupe Nginx : deux hooks arrêtent Nginx le temps du challenge, puis le relancent avec le nouveau certificat.</p>
+<div class="code"><div class="code-head"><span>hooks Certbot</span><button type="button" class="copy">Copier</button></div>
+<pre tabindex="0"><code><span class="c"># /etc/letsencrypt/renewal-hooks/pre/stop-frontend.sh</span>
+<span class="k">cd</span> /opt/portfolio &amp;&amp; docker compose stop frontend   <span class="c"># libère le port 80</span>
+
+<span class="c"># /etc/letsencrypt/renewal-hooks/post/start-frontend.sh</span>
+<span class="k">cd</span> /opt/portfolio &amp;&amp; docker compose start frontend  <span class="c"># recharge le certificat</span></code></pre>
 </div>
 
 <h2 id="appris">Ce que j'ai appris, et ce que je referais autrement</h2>
-<p>Ce projet m'a appris à aller jusqu'au bout : passer d'un code qui tourne sur ma machine à un service en ligne qu'il faut protéger et maintenir dans la durée. Chaque choix, du pare-feu au renouvellement des certificats, a une conséquence directe sur la sécurité du site.</p>
-<p>Prochaines améliorations : un volume Docker pour que le cache survive aux mises à jour, une limite de requêtes sur l'analyseur, et une API qui n'accepte plus que les appels venant de mon domaine.</p>
+<p>Ce projet m'a appris à aller jusqu'au bout : passer d'un code qui tourne sur ma machine à un service en ligne qu'il faut protéger et maintenir dans la durée. Chaque choix, des ports ouverts au renouvellement des certificats, a une conséquence directe sur la sécurité du site.</p>
+<p>Prochaines améliorations : le pare-feu Proxmox activé sur le conteneur, un volume Docker pour que le cache survive aux mises à jour, une limite de requêtes sur l'analyseur, et une API qui n'accepte plus que les appels venant de mon domaine.</p>
 </article>
 </div>
 <nav class="wrap proj-nav" aria-label="Projets">
@@ -130,7 +134,7 @@
   </footer>
 
   <div class="cursor" aria-hidden="true"></div>
-  <script src="/app.js?v=11"></script>
+  <script src="/app.js?v=12"></script>
 </body>
 
 </html>

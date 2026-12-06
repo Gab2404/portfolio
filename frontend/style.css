@@ -217,6 +217,23 @@ html.has-cursor .cursor.hot { width: 36px; height: 36px; margin: -18px 0 0 -18px
 html.has-cursor .cursor.text { width: 2px; height: 22px; margin: -11px 0 0 -1px; background: var(--accent-ink); }
 html.has-cursor .cursor.down { width: 6px; height: 6px; margin: -3px 0 0 -3px; }
 html.has-cursor .cursor.hot.down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+/* la fenêtre du CV passe au-dessus du point : on rend le curseur natif à l'intérieur */
+html.has-cursor .cv-modal, html.has-cursor .cv-modal * { cursor: auto !important; }
+html.has-cursor .cv-modal a, html.has-cursor .cv-modal button { cursor: pointer !important; }
+html:has(.cv-modal[open]) .cursor { opacity: 0; }
+
+/* ── Aperçu du CV ── */
+.cv-modal { width: min(860px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--ink); overflow: hidden; }
+.cv-modal[open] { display: flex; flex-direction: column; animation: cv-in .3s var(--ease) both; }
+.cv-modal::backdrop { background: rgba(13, 11, 18, .78); backdrop-filter: blur(4px); }
+@keyframes cv-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.cv-head { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line); }
+.cv-head h2 { margin: 0 auto 0 0; font: 700 18px var(--display); }
+.cv-head .btn { min-height: 44px; padding: 0 18px; }
+.cv-close { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.cv-close:hover { border-color: var(--ink); }
+.cv-body { overflow-y: auto; overscroll-behavior: contain; padding: 16px; background: var(--surface-2); }
+.cv-body img { display: block; width: 100%; height: auto; border-radius: 4px; background: #fff; }
 
 /* ── Responsive ── */
 @media (max-width: 960px) {
@@ -235,6 +252,9 @@ html.has-cursor .cursor.hot.down { width: 26px; height: 26px; margin: -13px 0 0 
   .zone { padding: 14px; }
   .panel { padding: 24px; }
   .drawer-links a { font-size: 34px; }
+  .cv-head { padding-left: 14px; }
+  .cv-head h2 { font-size: 16px; }
+  .cv-body { padding: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
