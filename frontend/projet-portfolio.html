@@ -100,6 +100,7 @@
 <h2 id="securite">Sécurité : réduire la surface d'attaque</h2>
 <ul>
 <li>Seuls les ports 80 et 443 sont redirigés depuis Internet : SSH et l'interface Proxmox ne sont joignables que depuis le réseau local.</li>
+<li>Pare-feu Proxmox en refus par défaut, sur l'hôte comme sur le conteneur : le conteneur n'accepte que le web, et le SSH seulement depuis le réseau local. Une deuxième barrière si la box laissait passer quelque chose.</li>
 <li>Redirection permanente de HTTP vers HTTPS et en-têtes de sécurité côté Nginx.</li>
 <li>API lancée avec un utilisateur non-root dans son conteneur.</li>
 <li>Aucun secret dans le dépôt : clés dans un <code>.env</code> en chmod 600 sur le serveur.</li>
@@ -117,7 +118,7 @@
 
 <h2 id="appris">Ce que j'ai appris, et ce que je referais autrement</h2>
 <p>Ce projet m'a appris à aller jusqu'au bout : passer d'un code qui tourne sur ma machine à un service en ligne qu'il faut protéger et maintenir dans la durée. Chaque choix, des ports ouverts au renouvellement des certificats, a une conséquence directe sur la sécurité du site.</p>
-<p>Prochaines améliorations : le pare-feu Proxmox activé sur le conteneur, un volume Docker pour que le cache survive aux mises à jour, une limite de requêtes sur l'analyseur, et une API qui n'accepte plus que les appels venant de mon domaine.</p>
+<p>Prochaines améliorations : un volume Docker pour que le cache survive aux mises à jour, une limite de requêtes sur l'analyseur, et une API qui n'accepte plus que les appels venant de mon domaine.</p>
 </article>
 </div>
 <nav class="wrap proj-nav" aria-label="Projets">

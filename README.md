@@ -49,6 +49,7 @@ L'application repose sur une architecture découplée orientée **Zero Trust int
 +-------------------------------------------------------------------------------------------------------+
 |                          PROXMOX VE — CONTENEUR LXC DEBIAN 13 (nesting=1)                             |
 |  * Seuls les ports 80/443 sont redirigés depuis Internet ; SSH et Proxmox restent sur le LAN          |
+|  * Pare-feu Proxmox en DROP par défaut (hôte et conteneur) : 80/443 pour tous, SSH depuis le LAN      |
 |  * certbot.timer : renouvellement Let's Encrypt, hooks pre/post qui arrêtent puis relancent Nginx     |
 |                                                                                                       |
 |  +-------------------------------------------------------------------------------------------------+  |
@@ -93,6 +94,7 @@ Ce portfolio applique rigoureusement les standards de sécurité et d'ingénieri
 ### 1. Hébergement & Sécurité Système (Proxmox VE, conteneur LXC)
 - **Pourquoi LXC et pas une VM** : le processeur du serveur (Pentium T4200) n'a pas de VT-x. Sans KVM, une VM est entièrement émulée et inutilisable ; un conteneur LXC partage le noyau de l'hôte et n'en a pas besoin. Docker tourne dans le conteneur (`nesting=1`).
 - **Exposition minimale** : seuls les ports HTTP (80) et HTTPS (443) sont redirigés par la box vers le conteneur. SSH et l'interface Proxmox (8006) ne sont joignables que depuis le réseau local.
+- **Pare-feu Proxmox** : politique `DROP` par défaut sur l'hôte et sur le conteneur. Le conteneur n'accepte que 80/443, plus SSH et ping depuis le LAN ; l'hôte n'accepte SSH et 8006 que depuis le LAN. C'est une deuxième barrière derrière la box.
 - **Redirection HTTPS Obligatoire** : Le bloc `server` Nginx écoutant sur le port 80 intercepte l'intégralité du trafic clair et renvoie une redirection permanente `301` vers l'équivalent sécurisé `https://`.
 
 ### 2. Isolation Zero Trust Conteneurisée (`bridge` Docker)
