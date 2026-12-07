@@ -152,6 +152,17 @@ main:focus { outline: none; }
 .lab-result-head h3 { font: 700 22px var(--display); }
 .lab-result-head a { color: var(--accent-ink); font-size: 15px; }
 .lab-result ul { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); }
+/* Points d'attente pendant l'analyse */
+@keyframes dot-hop { 0%, 60%, 100% { opacity: .25; transform: none; } 30% { opacity: 1; transform: translateY(-4px); } }
+.dots i { display: inline-block; font-style: normal; color: var(--accent-ink); animation: dot-hop 1.2s infinite; }
+.dots i:nth-child(2) { animation-delay: .15s; }
+.dots i:nth-child(3) { animation-delay: .3s; }
+/* Apparition de la fiche : la carte monte, un trait violet la balaie, puis les lignes arrivent une à une */
+@keyframes sweep { from { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
+.lab-result { position: relative; overflow: hidden; }
+.lab-result.reveal { animation: rise .6s var(--ease) both; }
+.lab-result.reveal::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--accent-ink); transform-origin: left; animation: sweep 1s .1s var(--ease) both; }
+.lab-result.reveal .lab-result-head, .lab-result.reveal p, .lab-result.reveal li { animation: rise .55s calc(.25s + var(--i, 0) * .09s) var(--ease) both; }
 
 .contact { padding-block: 96px; border-top: 1px solid var(--line); }
 .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: end; }

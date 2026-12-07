@@ -205,7 +205,14 @@ function renderAnalysis(repoUrl, data) {
     return li;
   }));
   $('#res-stack').textContent = (Array.isArray(data.techStack) ? data.techStack : []).join(' · ');
-  $('#lab-result').hidden = false;
+  const box = $('#lab-result');
+  box.hidden = false;
+  // Chaque ligne apparaît à son tour : --i donne son rang au CSS.
+  [$('.lab-result-head', box), $('#res-objective'), ...list.children, $('#res-stack')]
+    .forEach((el, i) => el.style.setProperty('--i', i));
+  box.classList.remove('reveal');
+  void box.offsetWidth; // relance l'animation à chaque nouvelle analyse
+  box.classList.add('reveal');
 }
 
 async function analyze(form) {
@@ -218,7 +225,12 @@ async function analyze(form) {
 
   btn.disabled = true;
   btn.textContent = 'Analyse…';
-  status.textContent = 'Mon API lit le README et prépare la fiche…';
+  status.textContent = 'Mon API lit le README et prépare la fiche';
+  const dots = document.createElement('span');
+  dots.className = 'dots';
+  dots.setAttribute('aria-hidden', 'true');
+  dots.innerHTML = '<i>.</i><i>.</i><i>.</i>';
+  status.append(dots);
   $('#lab-result').hidden = true;
   try {
     const res = await fetch(`${API_BASE}/projects/analyze`, {
